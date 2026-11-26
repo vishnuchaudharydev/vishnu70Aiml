@@ -1,19 +1,45 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>University Finder</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>University Finder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
+<main>
+  <h1>Find universities in any country</h1>
+  <p class="lede">Type a country name in English and see its universities with their websites and states or provinces.</p>
 
-    <h1>University Finder</h1>
+  <form id="form">
+    <input id="country" type="text" list="countries" placeholder="For example, India" autocomplete="off" aria-label="Country" required>
+    <datalist id="countries">
+      <option>India</option><option>United States</option><option>United Kingdom</option>
+      <option>Canada</option><option>Australia</option><option>Germany</option>
+      <option>France</option><option>Japan</option><option>Brazil</option>
+      <option>China</option><option>South Africa</option><option>Singapore</option>
+    </datalist>
+    <button id="go" type="submit">Search universities</button>
+  </form>
 
-    <input type="text" id="country" placeholder="Enter Country Name">
+  <p id="status" class="status" role="status" aria-live="polite"></p>
 
-    <button onclick="getUniversities()">Search</button>
+  <section id="results" hidden>
+    <div class="toolbar">
+      <h2 id="heading"></h2>
+      <input id="filter" type="text" placeholder="Filter by name or state" aria-label="Filter results">
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>University</th><th>Website</th><th>State or province</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
 
-    <div id="result"></div>
-
-    <script src="script.js"></script>
+<script src="script.js"></script>
 </body>
 </html>

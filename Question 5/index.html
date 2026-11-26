@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html>
 <head>
@@ -8,13 +9,21 @@
 
     <h1>Snake and Ladder Game</h1>
 
-    <div id="board"></div>
+    <div class="game">
+        <div class="board" id="board"></div>
 
-    <button onclick="rollDice()">Roll Dice</button>
+        <div class="controls">
+            <h2>Player 1</h2>
+            <h3>Position: <span id="position">1</span></h3>
 
-    <h2 id="result">Position: 1</h2>
+            <h2>Dice: <span id="dice">0</span></h2>
+
+            <button onclick="rollDice()">Roll Dice</button>
+
+            <h3 id="message">Start the Game!</h3>
+        </div>
+    </div>
 
     <script src="script.js"></script>
-
 </body>
 </html>
